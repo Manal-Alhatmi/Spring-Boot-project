@@ -1,13 +1,13 @@
-package com.codeline.ccsb;
+package com.codeline.Product;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CcsbApplication {
+public class ProductApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(CcsbApplication.class, args);
+		SpringApplication.run(ProductApplication.class, args);
 	}
 
 }

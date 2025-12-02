@@ -1,10 +1,10 @@
-package com;
+package com.codeline.Product;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class CcsbApplicationTests {
+class ProductApplicationTests {
 
 	@Test
 	void contextLoads() {
