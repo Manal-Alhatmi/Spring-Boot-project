@@ -1,15 +1,13 @@
 package com.codeline.ccsb.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 @Data
 @Builder
@@ -21,11 +19,16 @@ public class Course {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    Integer id;
-
-    private String name;
+    private Integer id;
+    private String courseName;
     private String Description;
     private Date createdDate;
     private Date updatedDate;
     private Boolean isActive;
+
+    @OneToOne(cascade = CascadeType.ALL)
+     Instructor instructor;
+
+    @OneToMany(cascade = CascadeType.ALL)
+    List<Marks> marks;
 }

@@ -1,5 +1,7 @@
 package com.codeline.ccsb.controllers;
 
+import com.codeline.ccsb.RequestObjects.CourseCreateRequest;
+import com.codeline.ccsb.ResponseObjects.CourseCreateResponse;
 import com.codeline.ccsb.entities.Course;
 import com.codeline.ccsb.services.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,17 +11,18 @@ import java.util.*;
 
 @CrossOrigin(origins = "*")
 @RestController
+@RequestMapping("/course")
 public class CourseController {
 
     @Autowired
     CourseService courseService;
 
-
     @PostMapping("create")
-    public Course createCourse(@RequestBody Course requestObj) {
-        Course course = courseService.saveCourse(requestObj);
-        return course;
+    public CourseCreateResponse createCourse(@RequestBody CourseCreateRequest requestObj) throws Exception{
+        CourseCreateRequest.validateCourseCreateRequest(requestObj);
+        return courseService.saveCourse(requestObj);
     }
+
 
     @GetMapping("getAll")
     public List<Course> getAllCourses() {
@@ -35,11 +38,11 @@ public class CourseController {
     }
 
 
+
     @PutMapping("update")
     public Course updateCourse(@RequestBody Course updateObjFromUser) throws Exception {
         return courseService.updateCourse(updateObjFromUser);
     }
-
 
     @DeleteMapping("delete/{id}")
 
